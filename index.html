@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Audio Sync</title>
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+  <header>
+    <div class="seq"><span class="label">Sequence</span> <strong id="seqName">–</strong></div>
+    <button id="refreshBtn" title="Re-read the active sequence">Refresh</button>
+  </header>
+
+  <section class="controls">
+    <label class="field">
+      <span class="label">Master track</span>
+      <select id="masterSelect"></select>
+    </label>
+    <label class="check"><input type="checkbox" id="backupChk" checked> Back up sequence before applying</label>
+    <div class="buttons">
+      <button id="analyzeBtn" class="primary">Analyze</button>
+      <button id="applyBtn" disabled>Apply moves</button>
+      <button id="linkBtn" disabled title="Duplicate the sequence, cut the synced recorder audio at each synced camera clip and link it to that clip">Link synced audio (copy)</button>
+    </div>
+  </section>
+
+  <div id="progress" class="progress hidden">
+    <div class="bar"><div id="progressFill"></div></div>
+    <div id="progressText" class="muted"></div>
+  </div>
+
+  <div id="messages"></div>
+  <div id="summary" class="muted"></div>
+
+  <div class="tablewrap">
+    <table id="results" class="hidden">
+      <thead>
+        <tr><th>Clip</th><th>Tracks</th><th>Current</th><th>New</th><th>Shift</th><th>Agree</th><th>Status</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
